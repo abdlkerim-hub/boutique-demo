@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thread &amp; Tibeb — Boutique, Adama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#E7DDC6;
+    --sand-deep:#DCCFAE;
+    --cream:#F6F1E4;
+    --ink:#2A2118;
+    --ink-soft:#5B4E3E;
+    --green:#2F5233;
+    --ochre:#C68B2C;
+    --maroon:#7A2E2A;
+    --line: rgba(42,33,24,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- Tibeb divider (signature element) ---------- */
+  .tibeb{ width:100%; height:22px; display:block; }
+  .tibeb.flip{ transform:scaleY(-1); }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(231,221,198,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1120px; margin:0 auto;}
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-size:20px; font-weight:600;}
+  .brand-mark{ width:26px; height:26px; flex-shrink:0;}
+  .navlinks{ display:flex; gap:36px; font-size:14px; letter-spacing:0.02em;}
+  .navlinks a{ position:relative; padding-bottom:4px; color:var(--ink-soft); transition:color .2s;}
+  .navlinks a:hover{ color:var(--ink);}
+  .navlinks a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--maroon); transition:width .25s;}
+  .navlinks a:hover::after{ width:100%;}
+  .nav-cta{
+    font-size:13px; padding:10px 18px; border:1px solid var(--ink); border-radius:999px;
+    transition: background .2s, color .2s;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--cream);}
+  .menu-btn{ display:none; background:none; border:none; cursor:pointer; flex-direction:column; gap:5px;}
+  .menu-btn span{ width:22px; height:2px; background:var(--ink); display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; padding:88px 32px 64px; overflow:hidden;}
+  .hero-inner{ max-width:1120px; margin:0 auto; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;}
+  .eyebrow{ font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--maroon); font-weight:600; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--maroon);}
+  .hero h1{ font-size:56px; line-height:1.04; margin-bottom:22px;}
+  .hero h1 em{ font-style:italic; color:var(--green);}
+  .hero p{ font-size:17px; color:var(--ink-soft); max-width:440px; margin-bottom:32px;}
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px;
+    font-size:14px; font-weight:500; cursor:pointer; border:1px solid transparent; transition:transform .2s, background .2s, color .2s, border-color .2s;
+  }
+  .btn-primary{ background:var(--ink); color:var(--cream);}
+  .btn-primary:hover{ transform:translateY(-2px); background:var(--maroon);}
+  .btn-ghost{ border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{ transform:translateY(-2px); background:var(--ink); color:var(--cream);}
+
+  .hero-art{ position:relative; aspect-ratio:1/1.05; display:flex; align-items:center; justify-content:center;}
+  .hero-art svg{ width:100%; height:100%;}
+
+  /* ---------- Marquee strip ---------- */
+  .strip{ background:var(--ink); color:var(--sand); overflow:hidden; padding:12px 0; white-space:nowrap;}
+  .strip-track{ display:inline-flex; gap:40px; animation: scroll 26s linear infinite;}
+  .strip span{ font-family:'Fraunces',serif; font-style:italic; font-size:15px; opacity:0.85;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 32px;}
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:48px; flex-wrap:wrap;}
+  .section-head h2{ font-size:34px;}
+  .section-head p{ color:var(--ink-soft); max-width:360px; font-size:14px;}
+
+  /* ---------- Collection grid ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;}
+  .card{
+    background:var(--cream); border:1px solid var(--line); border-radius:18px; padding:26px 20px 22px;
+    display:flex; flex-direction:column; gap:14px; transition:transform .25s, box-shadow .25s;
+    opacity:0; transform:translateY(18px);
+  }
+  .card.in{ opacity:1; transform:translateY(0);}
+  .card:hover{ transform:translateY(-6px); box-shadow:0 18px 30px -18px rgba(42,33,24,0.35);}
+  .card-art{ aspect-ratio:1/1.1; display:flex; align-items:center; justify-content:center; background:var(--sand); border-radius:12px;}
+  .card-art svg{ width:62%; height:62%;}
+  .card h3{ font-size:17px; font-weight:600;}
+  .card-meta{ display:flex; justify-content:space-between; align-items:center; font-size:13px;}
+  .card-meta .price{ color:var(--maroon); font-weight:500;}
+  .tag{ font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ---------- Story split ---------- */
+  .story{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
+  .story-art{ aspect-ratio:4/5; border-radius:20px; background:var(--green); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+  .story-art svg{ width:70%; height:70%;}
+  .story h2{ font-size:32px; margin-bottom:18px;}
+  .story p{ color:var(--ink-soft); font-size:15px; margin-bottom:16px; max-width:480px;}
+  .story-stats{ display:flex; gap:36px; margin-top:28px;}
+  .stat b{ font-family:'Fraunces',serif; font-size:28px; display:block;}
+  .stat span{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .testi{ background:var(--cream); border:1px solid var(--line); border-radius:16px; padding:28px 24px;}
+  .testi p{ font-family:'Fraunces',serif; font-style:italic; font-size:16px; margin-bottom:18px; color:var(--ink);}
+  .testi-who{ font-size:13px; color:var(--ink-soft); display:flex; justify-content:space-between;}
+
+  /* ---------- Visit / CTA ---------- */
+  .visit{ background:var(--ink); color:var(--sand); border-radius:28px; margin:0 32px; padding:64px 48px; display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;}
+  .visit h2{ color:var(--cream); font-size:32px; margin-bottom:10px;}
+  .visit p{ color:var(--sand-deep); font-size:14px; max-width:420px;}
+  .visit-info{ display:flex; gap:40px; flex-wrap:wrap;}
+  .visit-info div{ font-size:13px;}
+  .visit-info b{ display:block; font-family:'Fraunces',serif; font-size:15px; color:var(--cream); margin-bottom:4px;}
+
+  footer{ padding:48px 32px 32px; text-align:center; color:var(--ink-soft); font-size:13px;}
+  footer .brand{ justify-content:center; margin-bottom:14px; color:var(--ink);}
+
+  @media (max-width: 860px){
+    .navlinks{ display:none;}
+    .menu-btn{ display:flex;}
+    .hero-inner{ grid-template-columns:1fr;}
+    .hero h1{ font-size:40px;}
+    .hero-art{ order:-1; aspect-ratio:16/10;}
+    .grid{ grid-template-columns:repeat(2,1fr);}
+    .story{ grid-template-columns:1fr;}
+    .testi-grid{ grid-template-columns:1fr;}
+    .visit{ grid-template-columns:1fr; text-align:left; margin:0 16px; padding:40px 28px;}
+    section{ padding:64px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TIBEB PATTERN (reused as signature divider) ================= -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="tibeb" width="44" height="22" patternUnits="userSpaceOnUse">
+      <rect width="44" height="22" fill="var(--sand)"/>
+      <polygon points="0,22 11,0 22,22" fill="var(--maroon)"/>
+      <polygon points="22,22 33,0 44,22" fill="var(--ochre)"/>
+      <polygon points="11,22 22,4 33,22" fill="var(--green)"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26"><polygon points="13,2 24,22 2,22" fill="none" stroke="#2A2118" stroke-width="1.6"/><polygon points="13,9 18,20 8,20" fill="#7A2E2A"/></svg>
+      Thread &amp; Tibeb
+    </div>
+    <div class="navlinks">
+      <a href="#collection">Collection</a>
+      <a href="#story">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="nav-cta">Book a fitting</a>
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<svg class="tibeb" preserveAspectRatio="none" viewBox="0 0 440 22"><rect width="440" height="22" fill="url(#tibeb)"/></svg>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Adama, Ethiopia · Est. 2026</div>
+      <h1>Modern tailoring,<br><em>woven</em> with tradition.</h1>
+      <p>Habesha kemis, everyday wear, and custom pieces — cut in Adama, worn everywhere. Every order is made to fit, not off the rack.</p>
+      <div class="hero-ctas">
+        <a href="#collection" class="btn btn-primary">View the collection</a>
+        <a href="#visit" class="btn btn-ghost">Visit the shop</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 300 320" fill="none">
+        <path d="M150 20 L110 60 L100 300 L200 300 L190 60 Z" fill="#F6F1E4" stroke="#2A2118" stroke-width="2"/>
+        <path d="M110 60 L60 110 L80 140 L100 105" fill="#F6F1E4" stroke="#2A2118" stroke-width="2"/>
+        <path d="M190 60 L240 110 L220 140 L200 105" fill="#F6F1E4" stroke="#2A2118" stroke-width="2"/>
+        <path d="M100 300 Q150 320 200 300" fill="none" stroke="#2A2118" stroke-width="2"/>
+        <rect x="98" y="255" width="104" height="14" fill="#7A2E2A"/>
+        <rect x="98" y="230" width="104" height="10" fill="#C68B2C"/>
+        <rect x="98" y="210" width="104" height="8" fill="#2F5233"/>
+        <circle cx="150" cy="40" r="18" fill="none" stroke="#2A2118" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="strip-track">
+  <span>Custom Habesha Kemis</span><span>·</span><span>Made to order</span><span>·</span><span>Netela &amp; scarves</span><span>·</span><span>Tailored blazers</span><span>·</span><span>Same-week fittings</span><span>·</span>
+  <span>Custom Habesha Kemis</span><span>·</span><span>Made to order</span><span>·</span><span>Netela &amp; scarves</span><span>·</span><span>Tailored blazers</span><span>·</span><span>Same-week fittings</span><span>·</span>
+</div></div>
+
+<!-- ================= COLLECTION ================= -->
+<section id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>This season's collection</h2>
+      <p>A small, considered range — each piece tailored on request in your size and colorway.</p>
+    </div>
+    <div class="grid" id="grid">
+
+      <div class="card"><div class="card-art"><svg viewBox="0 0 100 100"><path d="M50 8 L34 24 L30 92 L70 92 L66 24 Z" fill="none" stroke="#2A2118" stroke-width="2.2"/><rect x="32" y="70" width="36" height="6" fill="#7A2E2A"/><rect x="32" y="58" width="36" height="4" fill="#C68B2C"/></svg></div>
+        <h3>Classic Habesha Kemis</h3>
+        <div class="card-meta"><span class="tag">Traditional</span><span class="price mono">7,500 ETB</span></div>
+      </div>
+
+      <div class="card"><div class="card-art"><svg viewBox="0 0 100 100"><rect x="30" y="20" width="40" height="70" rx="4" fill="none" stroke="#2A2118" stroke-width="2.2"/><path d="M30 26 L14 44 L22 54 L30 40" fill="none" stroke="#2A2118" stroke-width="2.2"/><path d="M70 26 L86 44 L78 54 L70 40" fill="none" stroke="#2A2118" stroke-width="2.2"/></svg></div>
+        <h3>Tailored Blazer</h3>
+        <div class="card-meta"><span class="tag">Office</span><span class="price mono">4,200 ETB</span></div>
+      </div>
+
+      <div class="card"><div class="card-art"><svg viewBox="0 0 100 100"><path d="M20 30 Q50 10 80 30 L80 40 Q50 22 20 40 Z" fill="none" stroke="#2A2118" stroke-width="2.2"/><path d="M20 40 L24 88 M80 40 L76 88" stroke="#2A2118" stroke-width="2.2"/><rect x="22" y="80" width="6" height="8" fill="#2F5233"/><rect x="72" y="80" width="6" height="8" fill="#2F5233"/></svg></div>
+        <h3>Hand-woven Netela</h3>
+        <div class="card-meta"><span class="tag">Accessory</span><span class="price mono">1,800 ETB</span></div>
+      </div>
+
+      <div class="card"><div class="card-art"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="8" fill="#C68B2C"/><circle cx="30" cy="50" r="6" fill="#7A2E2A"/><circle cx="70" cy="50" r="6" fill="#2F5233"/><path d="M50 50 Q50 20 50 20 M30 50 Q30 25 30 25 M70 50 Q70 25 70 25" stroke="#2A2118" stroke-width="1.6" fill="none"/></svg></div>
+        <h3>Beaded Jewelry Set</h3>
+        <div class="card-meta"><span class="tag">Accessory</span><span class="price mono">950 ETB</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<svg class="tibeb flip" preserveAspectRatio="none" viewBox="0 0 440 22"><rect width="440" height="22" fill="url(#tibeb)"/></svg>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="wrap story">
+    <div class="story-art">
+      <svg viewBox="0 0 200 220" fill="none">
+        <rect x="20" y="20" width="160" height="180" rx="6" fill="none" stroke="#F6F1E4" stroke-width="2"/>
+        <path d="M20 60 H180 M20 100 H180 M20 140 H180" stroke="#F6F1E4" stroke-width="1" opacity="0.5"/>
+        <circle cx="100" cy="110" r="46" fill="none" stroke="#F6F1E4" stroke-width="2"/>
+        <path d="M100 64 A46 46 0 0 1 146 110" stroke="#C68B2C" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <h2>Sewn by hand, fitted to you</h2>
+      <p>Thread &amp; Tibeb started as a single sewing table in Adama. Today we still cut and stitch every kemis and blazer in-house — no imported stock, no guesswork on size.</p>
+      <p>Bring a reference photo or your grandmother's pattern, and we'll rebuild it for you in the fabric and colors you choose.</p>
+      <div class="story-stats">
+        <div class="stat"><b>6+</b><span>Years tailoring</span></div>
+        <div class="stat"><b>300+</b><span>Custom orders</span></div>
+        <div class="stat"><b>4–7</b><span>Day turnaround</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What clients say</h2>
+      <p>A few notes from customers who've picked up a finished piece.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi"><p>"They matched the kemis pattern from my mother's wedding photo almost exactly."</p><div class="testi-who"><span>Selam T.</span><span>Adama</span></div></div>
+      <div class="testi"><p>"Ordered a blazer for an interview on Tuesday, had it by Friday. Fit perfectly."</p><div class="testi-who"><span>Biniam A.</span><span>Adama</span></div></div>
+      <div class="testi"><p>"The netela is the softest one I've owned, and the price was fair."</p><div class="testi-who"><span>Ruth M.</span><span>Bishoftu</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section id="visit">
+  <div class="visit">
+    <div>
+      <h2>Come by, or send a message</h2>
+      <p>Fittings are by walk-in or appointment. For custom orders, send a photo of what you have in mind and we'll quote it same day.</p>
+      <div class="hero-ctas" style="margin-top:24px;">
+        <a href="#" class="btn" style="background:var(--ochre); color:var(--ink);">Message on Telegram</a>
+        <a href="#" class="btn btn-ghost" style="border-color:var(--sand); color:var(--sand);">Call the shop</a>
+      </div>
+    </div>
+    <div class="visit-info">
+      <div><b>Location</b>Kebele 04, near Adama Stadium Rd</div>
+      <div><b>Hours</b>Mon–Sat, 9:00–19:00</div>
+      <div><b>Phone</b>+251 9XX XXX XXX</div>
+    </div>
+  </div>
+</section>
+
+<svg class="tibeb" preserveAspectRatio="none" viewBox="0 0 440 22" style="margin-top:64px"><rect width="440" height="22" fill="url(#tibeb)"/></svg>
+
+<footer>
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 26 26"><polygon points="13,2 24,22 2,22" fill="none" stroke="#2A2118" stroke-width="1.6"/><polygon points="13,9 18,20 8,20" fill="#7A2E2A"/></svg>Thread &amp; Tibeb</div>
+  <div>Adama, Ethiopia · Made to order since 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+
+  const menuBtn = document.querySelector('.menu-btn');
+  const navlinks = document.querySelector('.navlinks');
+  menuBtn.addEventListener('click', ()=>{
+    const open = navlinks.style.display === 'flex';
+    navlinks.style.display = open ? 'none' : 'flex';
+    navlinks.style.flexDirection = 'column';
+    navlinks.style.position = 'absolute';
+    navlinks.style.top = '64px';
+    navlinks.style.right = '20px';
+    navlinks.style.background = 'var(--cream)';
+    navlinks.style.padding = '20px 28px';
+    navlinks.style.borderRadius = '14px';
+    navlinks.style.boxShadow = '0 12px 24px -12px rgba(0,0,0,0.25)';
+    navlinks.style.gap = '18px';
+  });
+</script>
+
+</body>
+</html>
